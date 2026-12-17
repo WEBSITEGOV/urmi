@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#170d2b">
+<title>A Birthday Surprise 🎂</title>
+<style>
+  :root{--pink:#ff6fae;--rose:#ff9bc8;--gold:#ffd978;--ink:#170d2b;--cream:#fff4f8}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:Georgia,"Times New Roman",serif;background:var(--ink);color:var(--cream);overflow-x:hidden}
+  button{font:inherit}
+  .screen{min-height:100svh;position:relative;overflow:hidden}
+  #intro{display:grid;place-items:center;text-align:center;padding:32px 18px;background:radial-gradient(ellipse at 50% 70%,#6b2459 0,#29143e 42%,#10091e 100%)}
+  .stars,.confetti-layer{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+  .star{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff7cf;box-shadow:0 0 12px #fff;animation:twinkle 2.5s infinite ease-in-out}
+  @keyframes twinkle{0%,100%{opacity:.2;transform:scale(.6)}50%{opacity:1;transform:scale(1.5)}}
+  .intro-content{position:relative;z-index:2;width:min(100%,760px)}
+  .eyebrow{letter-spacing:.28em;text-transform:uppercase;color:#ffd5e8;font:600 11px Arial,sans-serif}
+  h1{font-size:clamp(2.4rem,7vw,5.2rem);line-height:1.02;margin:14px 0;color:#fff0f7;text-shadow:0 5px 30px #ff6fae66}
+  .intro-sub{font:15px/1.7 Arial,sans-serif;color:#f7d8e8;margin:0 auto 20px;max-width:520px}
+  .cake-stage{height:310px;display:flex;align-items:center;justify-content:center;position:relative;margin:8px auto 0}
+  .cake{position:relative;width:260px;height:190px;filter:drop-shadow(0 22px 20px #08041188);animation:cakeFloat 3s ease-in-out infinite}
+  @keyframes cakeFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+  .cake-plate{position:absolute;bottom:0;left:4px;width:252px;height:24px;border-radius:50%;background:linear-gradient(#fff0f7,#c7a3c2);box-shadow:0 8px 0 #85547f}
+  .cake-bottom{position:absolute;bottom:20px;left:20px;width:220px;height:76px;border-radius:12px 12px 25px 25px;background:linear-gradient(90deg,#d94c8a,#ff9bc8 45%,#e75a9a);box-shadow:inset 0 -10px #bd3978}
+  .cake-top{position:absolute;bottom:83px;left:20px;width:220px;height:37px;border-radius:50%;background:linear-gradient(#fff3fa,#ffb5d5);border:3px solid #ffd8e9}
+  .icing{position:absolute;bottom:54px;left:20px;width:220px;height:42px;border-radius:0 0 20px 20px;border-bottom:9px solid #ffe1ee;background:linear-gradient(90deg,#ff9bc8,#ffd1e5,#ff9bc8);clip-path:polygon(0 0,100% 0,100% 70%,92% 70%,88% 100%,82% 70%,70% 70%,66% 95%,60% 70%,45% 70%,40% 100%,34% 70%,20% 70%,16% 95%,10% 70%,0 70%)}
+  .berry{position:absolute;bottom:105px;width:13px;height:13px;border-radius:50%;background:#c72e67;box-shadow:inset -3px -3px #7c1d4b}
+  .berry.b1{left:57px}.berry.b2{left:119px;bottom:112px}.berry.b3{right:57px}
+  .candle{position:absolute;bottom:116px;width:10px;height:42px;border-radius:4px;background:repeating-linear-gradient(135deg,#fff 0 5px,#f5a4ca 5px 10px);z-index:2}
+  .c1{left:73px}.c2{left:125px;bottom:123px}.c3{right:73px}
+  .flame{position:absolute;top:-18px;left:1px;width:9px;height:16px;border-radius:80% 10% 80% 10%;transform:rotate(45deg);background:linear-gradient(#fff9a8,#ff9b25 65%,#ff5a22);box-shadow:0 0 14px 5px #ffb42d99;animation:flicker .18s infinite alternate}
+  @keyframes flicker{to{transform:rotate(38deg) scale(.85);opacity:.8}}
+  .hint{font:12px Arial,sans-serif;color:#e8bcd2;margin-top:0}
+  #main{display:none;background:linear-gradient(160deg,#210f35,#4b1c4d 48%,#1b102e);padding:0 18px 70px}
+  #main.show{display:block;animation:fadeIn .8s both}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  .hero{min-height:100svh;max-width:1100px;margin:auto;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:25px;padding:65px 0 45px}
+  .hero-copy{text-align:left}
+  .script{font-style:italic;color:var(--gold);font-size:clamp(1.2rem,3vw,1.8rem)}
+  .hero h2{font-size:clamp(3rem,8vw,6rem);line-height:.95;margin:14px 0;color:#fff1f8}
+  .hero h2 span{color:#ff9bc8}
+  .hero-copy p{font:16px/1.8 Arial,sans-serif;color:#f7dbea;max-width:550px}
+  .wish-card{margin-top:26px;padding:20px 22px;border:1px solid #ffffff30;border-radius:18px;background:#ffffff12;backdrop-filter:blur(8px);font:15px/1.8 Arial,sans-serif}
+  .girl-scene{position:relative;min-height:450px;display:grid;place-items:center}
+  .glow{position:absolute;width:min(80vw,360px);height:min(80vw,360px);border-radius:50%;background:#ffd97833;filter:blur(18px)}
+  .birthday-animation-img{position:relative;z-index:1;display:block;width:auto;height:auto;max-width:min(100%,390px);max-height:440px;object-fit:contain;border-radius:28px;border:3px solid #ffd978;background:#ffffff08;animation:goldGlow 2.6s ease-in-out infinite alternate;box-shadow:0 0 14px 3px #ffd978aa,0 0 36px 10px #ffc83d66,0 0 70px 22px #ffb30033,inset 0 0 18px #ffd97855}
+  @keyframes goldGlow{from{border-color:#e8b84a;box-shadow:0 0 10px 2px #ffd97888,0 0 26px 6px #ffc83d44,0 0 50px 14px #ffb30022,inset 0 0 12px #ffd97833}to{border-color:#fff0b0;box-shadow:0 0 20px 5px #ffe58fcc,0 0 48px 16px #ffc83d77,0 0 90px 30px #ffb30044,inset 0 0 24px #ffd97866}}
+  .section{max-width:1100px;margin:0 auto;padding:55px 0}
+  .section-title{text-align:center;font-size:clamp(2rem,5vw,3.6rem);margin:0 0 12px;color:#fff0f7}
+  .section-sub{text-align:center;color:#f4cde0;font:14px Arial,sans-serif;margin:0 auto 30px}
+  .cut-card{display:flex;align-items:center;justify-content:center;gap:35px;flex-wrap:wrap;padding:30px;border-radius:24px;background:#ffffff10;border:1px solid #ffffff26}
+  .mini-cake{position:relative;width:190px;height:130px;cursor:pointer}
+  .mini-cake:before{content:"";position:absolute;bottom:15px;left:5px;width:180px;height:75px;border-radius:12px 12px 22px 22px;background:linear-gradient(90deg,#d94c8a,#ffc1dc,#dc4f91);box-shadow:inset 0 -9px #b52d70}
+  .mini-cake:after{content:"";position:absolute;bottom:78px;left:5px;width:180px;height:34px;border-radius:50%;background:#ffe0ed;border:3px solid #fff5fa}
+  .mini-cake .mini-candle{position:absolute;z-index:2;bottom:103px;left:88px;width:9px;height:30px;background:repeating-linear-gradient(135deg,#fff 0 4px,#f29bc2 4px 8px)}
+  .mini-candle:after{content:"";position:absolute;top:-14px;left:1px;width:8px;height:13px;border-radius:80% 0 80% 0;background:#ffb52e;box-shadow:0 0 12px #ffb52e}
+  .cut-card p{max-width:420px;font:15px/1.8 Arial,sans-serif;color:#f8ddec}
+  .cut-card button,.surprise-btn{border:0;border-radius:30px;padding:13px 22px;background:linear-gradient(90deg,#ff77b4,#ffc1d9);color:#541b43;font-weight:bold;cursor:pointer;box-shadow:0 8px 22px #ff70ad35}
+  .cut-card button:hover,.surprise-btn:hover{transform:translateY(-2px)}
+  .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .photo{position:relative;aspect-ratio:1/1;border-radius:16px;overflow:hidden;background:linear-gradient(135deg,#ff9bc8,#6f356b);border:1px solid #ffffff35;box-shadow:0 8px 24px #09031333}
+  .photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+  .photo:hover img{transform:scale(1.08)}
+  .photo .placeholder{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#fff;font:13px Arial,sans-serif;padding:10px;background:linear-gradient(145deg,#0000,#1c0b2b55)}
+  .photo img:not([src=""])+.placeholder{display:none}
+  .gallery-note{text-align:center;font:13px/1.7 Arial,sans-serif;color:#edc8dc;margin-top:18px}
+  .final{text-align:center;padding:70px 15px 30px}
+  .final p{font:16px/1.8 Arial,sans-serif;color:#f5d8e7}
+  .heart{color:#ff86b8;font-size:30px;animation:beat .8s infinite alternate;display:inline-block}
+  @keyframes beat{to{transform:scale(1.3)}}
+  .confetti{position:absolute;width:8px;height:13px;top:-20px;animation:fall linear forwards;opacity:.9}
+  @keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.1}}
+
+  /* ---- intro cut button ---- */
+  .cut-btn{display:block;margin:6px auto 4px;border:0;border-radius:30px;padding:14px 28px;background:linear-gradient(90deg,#ff77b4,#ffc1d9);color:#541b43;font:700 14px Arial,sans-serif;letter-spacing:.1em;cursor:pointer;box-shadow:0 10px 26px #ff70ad55;animation:pulseBtn 1.8s ease-in-out infinite}
+  .cut-btn:hover{filter:brightness(1.06)}
+  @keyframes pulseBtn{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+  .mini-cake:focus-visible{outline:2px dashed #ffd978;outline-offset:6px;border-radius:12px}
+
+  /* ---- cutting-the-cake scene ---- */
+  .cutscene{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:16px;background:radial-gradient(ellipse at 50% 55%,#5a1f55f2,#150a28fa);backdrop-filter:blur(6px);animation:fadeIn .4s both;--s:1}
+  .cutscene[hidden]{display:none}
+  .cs-confetti{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+  .cs-box{position:relative;z-index:1;text-align:center;max-width:100%}
+  .cs-wrap{width:calc(400px*var(--s));height:calc(270px*var(--s));margin:0 auto}
+  .cs-stage{position:relative;width:400px;height:270px;transform:scale(var(--s));transform-origin:0 0}
+  .cs-cake{position:absolute;left:0;bottom:30px;width:260px;height:190px;filter:drop-shadow(0 18px 16px #08041199);opacity:0}
+  .cs-cake.in{animation:csPop .7s cubic-bezier(.2,1.4,.4,1) both}
+  @keyframes csPop{from{opacity:0;transform:scale(.55) translateY(30px)}to{opacity:1;transform:none}}
+  .cs-part,.cs-art,.cs-candles{position:absolute;inset:0}
+  .cs-main{clip-path:inset(0 70px 0 0)}
+  .cs-slice{clip-path:inset(0 0 0 190px);transform-origin:225px 175px}
+  .cs-plate2{position:absolute;left:273px;bottom:0;width:120px;height:24px;border-radius:50%;background:linear-gradient(#fff0f7,#c7a3c2);box-shadow:0 8px 0 #85547f;opacity:0;transition:opacity .6s}
+  .cs-cake.cut .cs-plate2{opacity:1}
+  .cs-face{position:absolute;top:92px;width:9px;height:78px;border-radius:2px;opacity:0;transition:opacity .25s;background:linear-gradient(#ffe7b0 0 24%,#fff 24% 33%,#ffd98f 33% 62%,#fff 62% 71%,#ffe3a0 71%)}
+  .cs-cake.cut .cs-face{opacity:1}
+  .cs-cake.cut .cs-slice{animation:sliceOut 1.15s cubic-bezier(.3,.7,.3,1) forwards}
+  @keyframes sliceOut{0%{transform:translate(0,0) rotate(0)}22%{transform:translate(8px,-3px) rotate(1.5deg)}62%{transform:translate(74px,-16px) rotate(3deg)}100%{transform:translate(108px,2px) rotate(5deg)}}
+  .cs-cutline{position:absolute;left:188px;top:66px;width:4px;height:0;border-radius:3px;background:linear-gradient(#fff,#fff3c4);box-shadow:0 0 12px 3px #fff9;opacity:0;pointer-events:none;z-index:5}
+  .cs-cutline:after{content:"";position:absolute;left:50%;bottom:-6px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#fff;box-shadow:0 0 18px 9px #ffd978}
+  .cs-cake.cutting .cs-cutline{animation:csLine .75s ease-in forwards}
+  @keyframes csLine{0%{height:0;opacity:1}75%{height:112px;opacity:1}100%{height:112px;opacity:0}}
+  .smoke{position:absolute;top:-16px;left:0;width:10px;height:10px;border-radius:50%;background:#e9dff0;filter:blur(3px);opacity:0}
+  .cs-cake.blown .flame{animation:blowOut .45s forwards}
+  .cs-cake.blown .smoke{animation:smoke 1.6s ease-out .15s forwards}
+  @keyframes blowOut{0%{transform:rotate(45deg);opacity:1}35%{transform:rotate(95deg) scaleY(.7);opacity:.9}100%{transform:rotate(120deg) scale(.1);opacity:0}}
+  @keyframes smoke{0%{opacity:0;transform:translate(0,0) scale(.5)}25%{opacity:.7}100%{opacity:0;transform:translate(6px,-48px) scale(2.2)}}
+  .cs-sparks{position:absolute;left:191px;top:120px;width:0;height:0;z-index:6}
+  .cs-sparks i{position:absolute;left:0;top:0;font-style:normal;line-height:1;animation:spark .9s ease-out forwards}
+  @keyframes spark{from{transform:translate(0,0) scale(.3);opacity:1}to{transform:translate(var(--dx),var(--dy)) scale(1) rotate(120deg);opacity:0}}
+  .cs-caption{font:italic 600 clamp(1.2rem,4.5vw,1.9rem) Georgia,serif;color:#ffe8f3;margin:14px 0 0;min-height:2.4em;text-shadow:0 3px 18px #ff6fae66}
+  .cs-caption.swap{animation:capIn .45s both}
+  @keyframes capIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .cs-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:12px;visibility:hidden;opacity:0;transition:opacity .5s}
+  .cs-actions.show{visibility:visible;opacity:1}
+  .cs-btn{border:0;border-radius:30px;padding:13px 22px;background:linear-gradient(90deg,#ff77b4,#ffc1d9);color:#541b43;font:700 14px Arial,sans-serif;cursor:pointer;box-shadow:0 8px 22px #ff70ad35}
+  .cs-btn.ghost{background:#ffffff18;color:#fff;border:1px solid #ffffff44;box-shadow:none}
+  .cs-btn:hover{filter:brightness(1.08)}
+
+  /* ---- butterflies (both pages) ---- */
+  #butterflies{position:fixed;inset:0;z-index:5;pointer-events:none;overflow:hidden}
+  .bf{position:absolute;left:0;top:0;will-change:transform}
+  .bf svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 4px 5px #0a041866)}
+  .bf .wings{transform-box:view-box;transform-origin:50% 50%;animation:flap var(--fl,.3s) ease-in-out infinite alternate}
+  @keyframes flap{from{transform:scaleX(1)}to{transform:scaleX(.18)}}
+  .bf .up{fill:var(--w1)}.bf .lo{fill:var(--w2)}
+  .bf .up,.bf .lo{stroke:#ffffff66;stroke-width:.8}
+  .bf .dot{fill:#fff;opacity:.8}
+  @media(max-width:760px){.hero{grid-template-columns:1fr;text-align:center;padding-top:55px}.hero-copy{text-align:center}.hero-copy p{margin-left:auto;margin-right:auto}.girl-scene{min-height:390px}.girl{transform:scale(.9)}.gallery{grid-template-columns:repeat(2,1fr)}.cake-stage{transform:scale(.92);margin-left:-10px;margin-right:-10px}}
+  @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="butterflies" aria-hidden="true"></div>
+<section id="intro" class="screen">
+  <div class="stars" id="stars"></div>
+  <div class="intro-content">
+    <div class="eyebrow">A little surprise</div>
+    <h1>A Special Day<br>Happy Birthday <span style="color:#ff9bc8">Urmila !</span></h1>
+    <p class="intro-sub">Make a wish, take a deep breath, and get ready for a little birthday magic.</p>
+    <div class="cake-stage">
+      <div class="cake" aria-label="A birthday cake with three glowing candles">
+        <div class="cake-plate"></div><div class="cake-bottom"></div><div class="cake-top"></div><div class="icing"></div>
+        <div class="berry b1"></div><div class="berry b2"></div><div class="berry b3"></div>
+        <div class="candle c1"><i class="flame"></i></div><div class="candle c2"><i class="flame"></i></div><div class="candle c3"><i class="flame"></i></div>
+      </div>
+    </div>
+    <button class="cut-btn" onclick="cutCake('intro')">✦ CUT THE CAKE ✦</button>
+    <p class="hint">The birthday surprise is waiting for you…</p>
+  </div>
+</section>
+
+<main id="main">
+  <audio id="birthdaySong" src="birthday-song.mp3" loop preload="auto"></audio>
+  <div class="confetti-layer" id="confetti"></div>
+  <button id="musicToggle" onclick="toggleBirthdayMusic()" aria-label="Pause birthday music"
+    style="position:fixed;z-index:20;right:16px;top:16px;border:1px solid #ffffff55;border-radius:24px;padding:10px 14px;background:#ffffff18;color:#fff;font:13px Arial,sans-serif;backdrop-filter:blur(8px);cursor:pointer">♫ Music: On</button>
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="script">Today is all about you…</div>
+      <h2>Happy Birthday<br><span>Urmila !</span></h2>
+      <p>To the girl who makes the world a little brighter just by being in it — may your day sparkle as beautifully as your smile.</p>
+      <div class="wish-card">May this new chapter bring you endless laughter, beautiful adventures, peaceful moments, big achievements and all the love your heart can hold. Keep shining, keep smiling, and never stop being wonderfully you. 💗</div>
+    </div>
+    <div class="girl-scene" aria-label="Birthday animation">
+      <div class="glow"></div>
+      <img class="birthday-animation-img" src="birthday-animation.png" alt="Animated birthday picture">
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">Let's Cut the Cake! 🎂</h2>
+    <p class="section-sub">One more wish before the sweetest part of the day.</p>
+    <div class="cut-card">
+      <div class="mini-cake" id="miniCake" onclick="cutCake()" role="button" tabindex="0" aria-label="Cut the cake" title="Tap to cut the cake"><i class="mini-candle"></i></div>
+      <div>
+        <p id="cutMessage">Every birthday deserves a delicious cake. Tap the button and let's celebrate!</p>
+        <button id="cutBtn" onclick="cutCake()">Cut the cake ✨</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="heart">♥</div>
+    <h2 class="section-title">Keep Blooming, Beautiful!</h2>
+    <p>Here's to a beautiful you — and to a future filled with even more magic.<br>Happy Birthday! 🥳💖</p>
+    <button class="surprise-btn" onclick="launchConfetti()">Celebrate once more 🎉</button>
+  </section>
+</main>
+
+<div id="cutScene" class="cutscene" role="dialog" aria-modal="true" aria-labelledby="csCaption" hidden>
+  <div class="cs-confetti" id="csConfetti"></div>
+  <div class="cs-box">
+    <div class="cs-wrap"><div class="cs-stage">
+      <div class="cs-cake" id="csCake">
+        <div class="cake-plate"></div><div class="cs-plate2"></div>
+        <div class="cs-part cs-main" id="csMain">
+          <div class="cs-art"><div class="cake-bottom"></div><div class="cake-top"></div><div class="icing"></div><div class="berry b1"></div><div class="berry b2"></div><div class="berry b3"></div></div>
+          <i class="cs-face" style="left:181px"></i>
+        </div>
+        <div class="cs-part cs-slice" id="csSlice"><i class="cs-face" style="left:190px"></i></div>
+        <div class="cs-candles">
+          <div class="candle c1"><i class="flame"></i><i class="smoke"></i></div>
+          <div class="candle c2"><i class="flame"></i><i class="smoke"></i></div>
+          <div class="candle c3"><i class="flame"></i><i class="smoke"></i></div>
+        </div>
+        <i class="cs-cutline"></i>
+        <div class="cs-sparks" id="csSparks"></div>
+      </div>
+    </div></div>
+    <p class="cs-caption" id="csCaption" aria-live="polite"></p>
+    <div class="cs-actions" id="csActions"></div>
+  </div>
+</div>
+<script>
+  const stars = document.getElementById('stars');
+  for(let i=0;i<65;i++){
+    const s=document.createElement('i');s.className='star';
+    s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';
+    s.style.animationDelay=(Math.random()*3)+'s';s.style.opacity=Math.random();
+    stars.appendChild(s);
+  }
+  const birthdaySong = document.getElementById('birthdaySong');
+
+  function startBirthdayMusic(){
+    const button = document.getElementById('musicToggle');
+    birthdaySong.play().then(() => {
+      button.textContent = '♫ Music: On';
+      button.setAttribute('aria-label', 'Pause birthday music');
+    }).catch(error => {
+      console.log('Add birthday-song.mp3 beside index.html and try again:', error);
+      button.textContent = '♫ Tap for Music';
+    });
+  }
+
+  function toggleBirthdayMusic(){
+    const button = document.getElementById('musicToggle');
+    if (birthdaySong.paused) {
+      startBirthdayMusic();
+    } else {
+      birthdaySong.pause();
+      button.textContent = '♫ Music: Off';
+      button.setAttribute('aria-label', 'Play birthday music');
+    }
+  }
+
+  function openSurprise(){
+    startBirthdayMusic();
+    document.getElementById('intro').style.display='none';
+    const main=document.getElementById('main');main.classList.add('show');
+    window.scrollTo({top:0,behavior:'instant'});launchConfetti();
+  }
+  /* ---------- Cut-the-cake scene ---------- */
+  const cutScene=document.getElementById('cutScene');
+  const csCake=document.getElementById('csCake');
+  const csCaption=document.getElementById('csCaption');
+  const csActions=document.getElementById('csActions');
+  const csSparks=document.getElementById('csSparks');
+  const csConfetti=document.getElementById('csConfetti');
+  let csMode='main',csTimers=[],csLastFocus=null;
+
+  // the cake art is drawn once and copied for the slice that slides away
+  document.getElementById('csSlice').prepend(document.querySelector('#csMain .cs-art').cloneNode(true));
+
+  const miniCake=document.getElementById('miniCake');
+  miniCake.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();cutCake();}});
+
+  function csAt(ms,fn){csTimers.push(setTimeout(fn,ms));}
+  function csClear(){csTimers.forEach(clearTimeout);csTimers=[];}
+  function setCaption(text){
+    csCaption.textContent=text;
+    csCaption.classList.remove('swap');void csCaption.offsetWidth;csCaption.classList.add('swap');
+  }
+  function fitCutScene(){
+    const s=Math.max(.5,Math.min(1.1,(innerWidth-32)/400,(innerHeight-250)/270));
+    cutScene.style.setProperty('--s',s);
+  }
+  window.addEventListener('resize',()=>{if(!cutScene.hidden)fitCutScene();});
+
+  function burstSparks(){
+    for(let i=0;i<16;i++){
+      const s=document.createElement('i');s.textContent=i%3?'✦':'♥';
+      const a=Math.random()*Math.PI*2,d=40+Math.random()*70;
+      s.style.setProperty('--dx',Math.cos(a)*d+'px');
+      s.style.setProperty('--dy',(Math.sin(a)*d-20)+'px');
+      s.style.color=['#fff','#ffd978','#ff9bc8'][i%3];
+      s.style.fontSize=(10+Math.random()*12)+'px';
+      csSparks.appendChild(s);
+    }
+  }
+
+  function playCut(){
+    csClear();
+    csCake.classList.remove('in','blown','cutting','cut');
+    csSparks.innerHTML='';
+    csActions.classList.remove('show');csActions.innerHTML='';
+    void csCake.offsetWidth;
+    csCake.classList.add('in');
+    setCaption('Make a wish… ✨');
+    csAt(1700,()=>{csCake.classList.add('blown');setCaption('Blow out the candles 💨');});
+    csAt(3000,()=>{csCake.classList.add('cutting');setCaption('Now… the first cut! 🎂');});
+    csAt(3750,()=>{csCake.classList.add('cut');burstSparks();launchConfetti(csConfetti);});
+    csAt(5100,()=>{
+      setCaption('Happy Birthday, Urmila ! 🎉');
+      csActions.innerHTML = csMode==='intro'
+        ? '<button class="cs-btn" data-act="open">Open my surprise 🎁</button><button class="cs-btn ghost" data-act="again">Watch again 🔁</button>'
+        : '<button class="cs-btn" data-act="again">Watch again 🔁</button><button class="cs-btn ghost" data-act="close">Close</button>';
+      csActions.classList.add('show');
+      csActions.querySelector('button').focus();
+      const msg=document.getElementById('cutMessage');
+      if(msg)msg.textContent='Yaaay! The cake is cut! 🎂 Make a wish, enjoy every sweet moment, and save the biggest slice for yourself! 💗';
+      const btn=document.getElementById('cutBtn');
+      if(btn)btn.textContent='Cut it again 🍰';
+    });
+  }
+
+  function cutCake(mode){
+    csMode=mode==='intro'?'intro':'main';
+    if(csMode==='intro')startBirthdayMusic(); // tap = allowed to start the song
+    csLastFocus=document.activeElement;
+    fitCutScene();
+    cutScene.hidden=false;
+    document.body.style.overflow='hidden';
+    playCut();
+  }
+  function closeCutScene(restoreFocus=true){
+    csClear();
+    cutScene.hidden=true;
+    document.body.style.overflow='';
+    if(restoreFocus&&csLastFocus&&csLastFocus.focus)csLastFocus.focus();
+  }
+  csActions.addEventListener('click',e=>{
+    const act=e.target.closest('button')?.dataset.act;
+    if(act==='again')playCut();
+    else if(act==='close')closeCutScene();
+    else if(act==='open'){closeCutScene(false);openSurprise();}
+  });
+  cutScene.addEventListener('click',e=>{if(e.target===cutScene)closeCutScene();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!cutScene.hidden)closeCutScene();});
+
+  function launchConfetti(layer=document.getElementById('confetti')){
+    const colors=['#ff77b4','#ffd978','#fff1f8','#a9e8dc','#c8a6ff'];
+    for(let i=0;i<95;i++){
+      const p=document.createElement('i');p.className='confetti';
+      p.style.left=Math.random()*100+'%';p.style.background=colors[Math.floor(Math.random()*colors.length)];
+      p.style.animationDuration=(2.5+Math.random()*3)+'s';p.style.animationDelay=(Math.random()*1.5)+'s';
+      layer.appendChild(p);setTimeout(()=>p.remove(),7000);
+    }
+  }
+
+  /* ---------- Butterflies (shown on both pages) ---------- */
+  (function(){
+    const layer=document.getElementById('butterflies');
+    const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const palettes=[['#ff7ab8','#ffd978'],['#b48cff','#7fe3ff'],['#ffa24d','#ffe27a'],['#5fe0c4','#c8f7a6'],['#ff9bc8','#ffffff'],['#7fb2ff','#d4a6ff'],['#ff6b8b','#ffb27a']];
+    const wing='<path class="up" d="M30 29C20 5 3 3 3 17c0 9 12 15 27 15z"/><path class="lo" d="M30 32C16 33 6 40 10 50c4 8 16 2 20-14z"/><circle class="dot" cx="14" cy="17" r="3.2"/><circle class="dot" cx="16" cy="45" r="2.2"/>';
+    const svg='<svg viewBox="0 0 60 60"><g class="wings"><g>'+wing+'</g><g transform="translate(60 0) scale(-1 1)">'+wing+'</g></g><ellipse cx="30" cy="32" rx="1.9" ry="10" fill="#2b1236"/><path d="M30 22Q27 14 24 12M30 22Q33 14 36 12" stroke="#2b1236" stroke-width=".9" fill="none" stroke-linecap="round"/></svg>';
+    const W=()=>innerWidth,H=()=>innerHeight;
+    const count=W()<600?5:8;
+    const flies=[];
+    function pick(b){
+      b.tx=-20+Math.random()*(W()+40);b.ty=-20+Math.random()*(H()+40);
+      b.until=b.t+4+Math.random()*5;
+    }
+    for(let i=0;i<count;i++){
+      const size=26+Math.random()*18,pal=palettes[i%palettes.length];
+      const el=document.createElement('div');el.className='bf';
+      el.style.cssText='width:'+size+'px;height:'+size+'px;margin:-'+size/2+'px 0 0 -'+size/2+'px;opacity:'+(.8+Math.random()*.2)+';--w1:'+pal[0]+';--w2:'+pal[1]+';--fl:'+(.22+Math.random()*.18)+'s';
+      el.innerHTML=svg;
+      el.querySelector('.wings').style.animationDelay='-'+Math.random()*.3+'s';
+      layer.appendChild(el);
+      const b={el,x:Math.random()*W(),y:Math.random()*H(),a:Math.random()*Math.PI*2,sp:55+Math.random()*55,ph:Math.random()*6.28,t:Math.random()*5};
+      pick(b);flies.push(b);
+    }
+    const place=b=>{b.el.style.transform='translate3d('+b.x+'px,'+b.y+'px,0) rotate('+(b.a+Math.PI/2)+'rad)';};
+    if(reduce){flies.forEach(place);return;}
+    let last=performance.now();
+    function tick(now){
+      const dt=Math.min((now-last)/1000,.05);last=now;
+      for(const b of flies){
+        b.t+=dt;
+        const dx=b.tx-b.x,dy=b.ty-b.y;
+        if(Math.hypot(dx,dy)<60||b.t>b.until)pick(b);
+        const want=Math.atan2(dy,dx);
+        const diff=Math.atan2(Math.sin(want-b.a),Math.cos(want-b.a));
+        b.a+=Math.max(-1,Math.min(1,diff))*2.2*dt+Math.sin(b.t*3.1+b.ph)*1.3*dt;
+        const sp=b.sp*(.65+.35*Math.sin(b.t*4+b.ph));
+        b.x+=Math.cos(b.a)*sp*dt;b.y+=Math.sin(b.a)*sp*dt;
+        place(b);
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  })();
+</script>
+</body>
+</html>
